@@ -28,7 +28,7 @@ import { orderStatusTone, priorityTone } from '../../utils/badges';
 const RING_COLORS = ['#2FB463', '#0EA5A4', '#3B82F6', '#E59D2C', '#8B5CF6', '#EC4899', '#64748B'];
 
 export function SalesDashboard() {
-  const { db, user, setActiveSection, sendOrderToProduction } = useERP();
+  const { db, setActiveSection, sendOrderToProduction } = useERP();
   const { theme } = useTheme();
   const isLight = theme === 'light';
 
@@ -98,29 +98,6 @@ export function SalesDashboard() {
 
   return (
     <div className="space-y-5 anim-rise">
-      {/* Sales Header */}
-      <div className="rounded-2xl bg-[#17191B] border border-[#272C32] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-panel">
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#2FB463] font-bold">
-            Commercial &amp; Orders Desk
-          </p>
-          <h2 className="font-display text-xl font-bold text-[#F2F4F6] mt-1">
-            Hello, {user?.name.split(' ')[0]} &mdash; Manage Client Orders &amp; Dispatches
-          </h2>
-          <p className="text-xs text-[#86909C] mt-0.5">
-            Track deal funnel stages, product mix share, and release confirmed orders to planning.
-          </p>
-        </div>
-        <Button
-          variant="primary"
-          size="md"
-          icon={<Plus className="h-4 w-4" />}
-          onClick={() => setActiveSection('sales_orders')}
-        >
-          Manage Sales Orders
-        </Button>
-      </div>
-
       {/* 4 Crisp Real-Photo KPI Boxes */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <MetricTile
@@ -306,9 +283,19 @@ export function SalesDashboard() {
                 Customer Delivery Follow-Up Queue
               </h3>
             </div>
-            <Button variant="ghost" size="sm" onClick={() => setActiveSection('sales_orders')}>
-              View All <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="primary"
+                size="sm"
+                icon={<Plus className="h-3.5 w-3.5" />}
+                onClick={() => setActiveSection('sales_orders')}
+              >
+                Manage Orders
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setActiveSection('sales_orders')}>
+                View All <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-5">
             {upcomingDeliveries.slice(0, 4).map((o) => (

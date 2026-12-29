@@ -77,27 +77,27 @@ export function LoginPage() {
       )}
 
       <main className="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-stretch pt-12 sm:pt-0">
-        {/* Left Panel — Tactile Garment Accessories Hero Artwork + Minimal Brand Name */}
-        <section className="lg:col-span-5 relative rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel overflow-hidden flex flex-col justify-end min-h-[220px] sm:min-h-[320px] lg:min-h-[520px] select-none">
-          <div className="absolute inset-0">
+        {/* Left Panel — Artwork & Wordmark stacked cleanly on mobile (zero overlap!) */}
+        <section className="lg:col-span-5 relative rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel overflow-hidden flex flex-col justify-end lg:min-h-[520px] select-none">
+          <div className="relative h-[160px] sm:h-[240px] lg:absolute lg:inset-0 lg:h-auto overflow-hidden">
             <BrandHeroArtwork isLight={isLight} />
           </div>
 
           {/* Clean minimal bottom wordmark */}
-          <div className="relative z-10 p-5 sm:p-8 text-center">
-            <h1 className="font-display text-2xl sm:text-[36px] font-bold tracking-[0.06em] leading-none text-[#F2F4F6]">
+          <div className="relative z-10 px-4 py-4 sm:p-7 lg:p-8 text-center bg-[#17191B] lg:bg-transparent">
+            <h1 className="font-display text-2xl sm:text-[32px] lg:text-[36px] font-bold tracking-[0.06em] leading-none text-[#F2F4F6]">
               A-SHOP <span className="text-[#2FB463]">INDIA</span>
             </h1>
-            <p className="mt-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-[#86909C]">
+            <p className="mt-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#86909C] leading-relaxed">
               Labels · Tags · Buttons · Metal ID · Threads · Zippers
             </p>
           </div>
         </section>
 
-        {/* Right Panel — 4 Role Cards with Unique Images + Login Form */}
+        {/* Right Panel — 4 Role Cards + Login Form */}
         <section className="lg:col-span-7 rounded-2xl bg-[#17191B] border border-[#272C32] p-4 sm:p-8 shadow-panel flex flex-col justify-center">
-          {/* 4 Role Selection Cards in balanced 2x2 grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* 4 Role Selection Cards — crisp horizontal cards on mobile, 2x2 grid on tablet+ */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {ROLE_ORDER.map((roleKey) => {
               const def = ROLE_DEFINITIONS[roleKey];
               const isSelected = selectedRole === roleKey;
@@ -106,26 +106,39 @@ export function LoginPage() {
                   key={roleKey}
                   type="button"
                   onClick={() => handleSelectRole(roleKey)}
-                  className={`group relative text-left rounded-xl p-3.5 border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FB463] ${
+                  className={`group relative text-left rounded-xl p-3 sm:p-3.5 border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FB463] flex sm:block items-center gap-3 ${
                     isSelected
                       ? 'bg-[#2FB463]/12 border-[#2FB463] shadow-[0_0_0_1px_rgba(47,180,99,0.28)]'
                       : 'bg-[#121314] border-[#272C32] hover:border-[#39414B] hover:bg-[#1A1D21]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2 shrink-0 sm:w-full">
                     <RoleIllustration role={roleKey} selected={isSelected} />
+                    <span className="hidden sm:inline-flex">
+                      {isSelected ? (
+                        <CheckCircle2 className="h-4 w-4 text-[#2FB463] shrink-0 mt-0.5" />
+                      ) : (
+                        <span className="text-[10px] font-mono text-[#5B646F] mt-0.5">
+                          {def.employeeCode}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1 sm:mt-3">
+                    <p className="font-display font-semibold text-[13px] text-[#F2F4F6] leading-snug break-words">
+                      {def.label}
+                    </p>
+                    <p className="text-[11px] text-[#86909C] mt-0.5 truncate">{def.department}</p>
+                  </div>
+                  <span className="sm:hidden shrink-0">
                     {isSelected ? (
-                      <CheckCircle2 className="h-4 w-4 text-[#2FB463] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#2FB463]" />
                     ) : (
-                      <span className="text-[10px] font-mono text-[#5B646F] mt-0.5">
+                      <span className="text-[10px] font-mono text-[#5B646F]">
                         {def.employeeCode}
                       </span>
                     )}
-                  </div>
-                  <p className="font-display font-semibold text-[13px] text-[#F2F4F6] mt-3 leading-snug">
-                    {def.label}
-                  </p>
-                  <p className="text-[11px] text-[#86909C] mt-0.5 truncate">{def.department}</p>
+                  </span>
                 </button>
               );
             })}

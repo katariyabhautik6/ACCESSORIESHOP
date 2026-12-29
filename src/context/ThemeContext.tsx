@@ -19,6 +19,9 @@ function getInitialTheme(): ThemeMode {
   } catch {
     // ignore storage errors
   }
+  if (typeof window !== 'undefined' && window.innerWidth < 768) {
+    return 'light';
+  }
   return 'dark';
 }
 

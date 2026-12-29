@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -45,6 +46,16 @@ export function Sidebar({
     overdueInvoices,
     db,
   } = useERP();
+
+  // Lock background scroll while mobile sidebar drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   if (!user) return null;
   const roleDef = ROLE_DEFINITIONS[user.role];
@@ -169,13 +180,13 @@ export function Sidebar({
       </aside>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-[100] lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[264px] max-w-[82vw] h-full shadow-2xl">
+          <aside className="relative z-10 w-[86vw] max-w-[310px] h-[100dvh] shadow-2xl overflow-hidden">
             {renderContent(true)}
           </aside>
         </div>

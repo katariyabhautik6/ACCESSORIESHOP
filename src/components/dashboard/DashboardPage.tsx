@@ -387,11 +387,11 @@ export function DashboardPage() {
             src="/images/kpi-production.jpg"
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[1px] scale-[1.04] opacity-[0.72]"
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-100"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#17191B] via-[#17191B]/76 to-[#17191B]/22 flow-photo-scrim"
+            className="pointer-events-none absolute inset-0 bg-[#17191B]/72 flow-photo-scrim"
           />
 
           <div className="relative z-10">
@@ -408,9 +408,8 @@ export function DashboardPage() {
                     key={step.label}
                     type="button"
                     onClick={() => canGo && setActiveSection(step.section)}
-                    className={`relative w-full text-left flex items-start gap-3 group ${
-                      canGo ? 'cursor-pointer' : 'cursor-default'
-                    }`}
+                    className={`relative w-full text-left flex items-start gap-3 group ${canGo ? 'cursor-pointer' : 'cursor-default'
+                      }`}
                   >
                     <span className="relative z-10 h-7 w-7 rounded-md bg-[#2FB463] text-white flex items-center justify-center shrink-0 shadow-[0_0_12px_-3px_rgba(47,180,99,0.85)] group-hover:scale-105 transition-transform">
                       {step.icon}
@@ -629,9 +628,8 @@ export function DashboardPage() {
                 return (
                   <div
                     key={i}
-                    className={`h-7 w-7 mx-auto rounded-full flex items-center justify-center text-[11px] font-mono tabular-nums ${
-                      bg || (cell.inMonth ? 'text-[#C0C7D0]' : 'text-[#49515A]')
-                    }`}
+                    className={`h-7 w-7 mx-auto rounded-full flex items-center justify-center text-[11px] font-mono tabular-nums ${bg || (cell.inMonth ? 'text-[#C0C7D0]' : 'text-[#49515A]')
+                      }`}
                   >
                     {cell.day}
                   </div>
@@ -728,9 +726,8 @@ function RefKpiCard({
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={onClick ? (e) => e.key === 'Enter' && onClick() : undefined}
-      className={`group relative overflow-hidden rounded-xl bg-[#17191B] border border-[#272C32] p-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px] ${
-        tone === 'red' ? 'hover:border-[#E0181B]/55' : 'hover:border-[#2FB463]/55'
-      } ${onClick ? 'cursor-pointer' : ''} shadow-panel`}
+      className={`group relative overflow-hidden rounded-xl bg-[#17191B] border border-[#272C32] p-4 flex items-center gap-3.5 transition-all duration-200 hover:-translate-y-[2px] ${tone === 'red' ? 'hover:border-[#E0181B]/55' : 'hover:border-[#2FB463]/55'
+        } ${onClick ? 'cursor-pointer' : ''} shadow-panel`}
     >
       <CardBackdrop kind={backdrop} tone={tone} className="group-hover:opacity-100" />
       <div className={`relative z-10 h-11 w-11 rounded-xl flex items-center justify-center shrink-0 ${iconBox}`}>
@@ -768,13 +765,12 @@ function SparklineCard({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl bg-[#17191B] border border-[#272C32] px-4 py-3.5 flex items-end justify-between gap-3 transition-all duration-200 hover:-translate-y-[2px] shadow-panel ${
-        tone === 'red'
-          ? 'hover:border-[#E0181B]/55'
-          : tone === 'amber'
-            ? 'hover:border-[#E59D2C]/55'
-            : 'hover:border-[#2FB463]/55'
-      }`}
+      className={`group relative overflow-hidden rounded-xl bg-[#17191B] border border-[#272C32] px-4 py-3.5 flex items-end justify-between gap-3 transition-all duration-200 hover:-translate-y-[2px] shadow-panel ${tone === 'red'
+        ? 'hover:border-[#E0181B]/55'
+        : tone === 'amber'
+          ? 'hover:border-[#E59D2C]/55'
+          : 'hover:border-[#2FB463]/55'
+        }`}
     >
       <CardBackdrop kind={backdrop} tone={tone} />
       <div className="relative z-10">

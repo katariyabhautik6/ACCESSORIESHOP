@@ -53,19 +53,19 @@ export function CardBackdrop({
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}
     >
-      {/* Full-box lightly blurred real photo — recognizable yet clean behind text */}
+      {/* Clean, sharp full-box background photo (zero blur!) */}
       <img
         src={imageSrc}
         alt=""
         loading="lazy"
-        className="w-full h-full object-cover object-center blur-[1px] scale-[1.04] group-hover:scale-[1.09] opacity-[0.82] dark:opacity-[0.72] brightness-100 dark:brightness-85 transition-transform duration-500 ease-out"
+        className="w-full h-full object-cover object-center opacity-100 scale-[1.01] group-hover:scale-[1.05] transition-transform duration-500 ease-out"
       />
 
-      {/* Light balanced readability overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#17191B]/72 via-[#17191B]/48 to-[#17191B]/28 card-backdrop-scrim" />
+      {/* Clean translucent tint behind text so sharp photo shows across the whole box */}
+      <div className="absolute inset-0 bg-[#17191B]/72 card-backdrop-scrim" />
 
       {/* Subtle crisp top hairline accent */}
-      <div className={`absolute top-0 left-0 h-[2px] w-16 opacity-90 ${accentEdge}`} />
+      <div className={`absolute top-0 left-0 h-[2px] w-16 opacity-80 ${accentEdge}`} />
     </div>
   );
 }

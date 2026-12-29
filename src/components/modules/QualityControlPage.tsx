@@ -1,11 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertCircle,
-  AlertTriangle,
   ArrowRight,
   CalendarDays,
   CheckCircle2,
-  MessageSquareText,
   Plus,
   RotateCcw,
   User,
@@ -393,22 +391,6 @@ export function QualityControlPage() {
                       <span className="text-[#86909C]">Waste</span>
                     </span>
                   </div>
-                </div>
-
-                {/* Row 3: Simple Single-Line Issue & Note */}
-                <div className="pt-3 border-t border-[#24282E] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <p className="inline-flex items-start gap-2 text-[#F2F4F6] min-w-0">
-                    <AlertTriangle
-                      className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${qc.failedQty > 0 ? 'text-[#FF5A5D]' : 'text-[#86909C]'}`}
-                    />
-                    <span className="truncate">{qc.defectReason}</span>
-                  </p>
-                  {qc.remarks && (
-                    <p className="inline-flex items-center gap-1.5 text-[#86909C] italic min-w-0 sm:shrink-0 sm:max-w-[42%]">
-                      <MessageSquareText className="h-3.5 w-3.5 shrink-0 text-[#2FB463]" />
-                      <span className="truncate">{qc.remarks}</span>
-                    </p>
-                  )}
                 </div>
               </Card>
             );

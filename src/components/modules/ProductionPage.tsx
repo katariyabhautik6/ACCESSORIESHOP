@@ -15,7 +15,6 @@ import {
   Factory,
   History,
   Layers,
-  MapPin,
   PanelLeft,
   Pause,
   Play,
@@ -818,59 +817,51 @@ export function ProductionPage() {
 
   return (
     <div className="space-y-4 anim-rise">
-      {/* Compact Live Floor Command Strip (NO duplicate photo KPI cards!) */}
-      <div className="rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel p-3.5 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-        {/* Inline Live Pulse Metrics */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-          <div className="inline-flex items-center gap-2 font-semibold text-[#F2F4F6]">
+      {/* Compact Live Floor Command Strip — clean 2-row responsive layout (zero dangling pipes!) */}
+      <div className="rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel p-3.5 space-y-3">
+        {/* Row 1: Crisp Live Metric Pills */}
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2FB463]/12 text-[#2FB463] font-semibold">
             <span className="h-2 w-2 rounded-full bg-[#2FB463] animate-pulse" />
-            <span>{counts.running} Running</span>
-          </div>
-          <span className="text-[#272C32] hidden sm:inline">|</span>
-          <div className="inline-flex items-center gap-1.5 text-[#FF5A5D] font-semibold">
+            {counts.running} Running
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E0181B]/10 text-[#FF5A5D] font-semibold">
             <span className="h-2 w-2 rounded-full bg-[#E0181B]" />
-            <span>{counts.delayed} Delayed</span>
-          </div>
+            {counts.delayed} Delayed
+          </span>
           {totalReworkLots > 0 && (
-            <>
-              <span className="text-[#272C32] hidden sm:inline">|</span>
-              <button
-                type="button"
-                onClick={() => {
-                  const firstWoNum = Array.from(reworkByWo.keys())[0];
-                  const match = db.workOrders.find((w) => w.workOrderNumber === firstWoNum);
-                  if (match) {
-                    setStatusFilter('all');
-                    setSelectedWoId(match.id);
-                    setMode('console');
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E59D2C]/16 border border-[#E59D2C]/45 text-[#F3BA59] font-semibold hover:bg-[#E59D2C]/25 transition-colors"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>
-                  {formatNumber(totalReworkQty)} Rework ({totalReworkLots} lot{totalReworkLots > 1 ? 's' : ''})
-                </span>
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => {
+                const firstWoNum = Array.from(reworkByWo.keys())[0];
+                const match = db.workOrders.find((w) => w.workOrderNumber === firstWoNum);
+                if (match) {
+                  setStatusFilter('all');
+                  setSelectedWoId(match.id);
+                  setMode('console');
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E59D2C]/14 text-[#F3BA59] font-semibold hover:bg-[#E59D2C]/22 transition-colors"
+            >
+              <RotateCcw className="h-3 w-3" />
+              {formatNumber(totalReworkQty)} Rework ({totalReworkLots})
+            </button>
           )}
-          <span className="text-[#272C32] hidden sm:inline">|</span>
-          <div className="inline-flex items-center gap-1.5 text-[#86909C]">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#121314] border border-[#262B31] text-[#86909C]">
             <strong className="font-mono text-[#2FB463]">{formatNumber(counts.totalReady)}</strong>
             <span>/ {formatNumber(counts.totalTarget)} ready</span>
-          </div>
-          <span className="text-[#272C32] hidden sm:inline">|</span>
-          <div className="inline-flex items-center gap-1.5 text-[#86909C]">
-            <span>Issues:</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#121314] border border-[#262B31] text-[#86909C]">
+            Issues:
             <strong className={`font-mono ${counts.totalIssues > 0 ? 'text-[#FF5A5D]' : 'text-[#2FB463]'}`}>
               {formatNumber(counts.totalIssues)}
             </strong>
-          </div>
+          </span>
         </div>
 
-        {/* Right: Search + Mode Switcher + Planning shortcut */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="w-full sm:w-64">
+        {/* Row 2: Search + Mode Switcher + Planning */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 pt-2.5 border-t border-[#24282E]">
+          <div className="flex-1 min-w-0">
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -879,43 +870,46 @@ export function ProductionPage() {
             />
           </div>
 
-          <div className="inline-flex p-0.5 rounded-xl bg-[#121314] border border-[#262B31]">
-            <button
-              type="button"
-              onClick={() => setMode('console')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                mode === 'console'
-                  ? 'bg-[#2FB463] text-white'
-                  : 'text-[#86909C] hover:text-[#F2F4F6]'
-              }`}
-            >
-              <PanelLeft className="h-3.5 w-3.5" />
-              Live Console
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('board')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                mode === 'board'
-                  ? 'bg-[#2FB463] text-white'
-                  : 'text-[#86909C] hover:text-[#F2F4F6]'
-              }`}
-            >
-              <Columns3 className="h-3.5 w-3.5" />
-              Status Board
-            </button>
-          </div>
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <div className="inline-flex flex-1 sm:flex-initial p-0.5 rounded-xl bg-[#121314] border border-[#262B31]">
+              <button
+                type="button"
+                onClick={() => setMode('console')}
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                  mode === 'console'
+                    ? 'bg-[#2FB463] text-white'
+                    : 'text-[#86909C] hover:text-[#F2F4F6]'
+                }`}
+              >
+                <PanelLeft className="h-3.5 w-3.5" />
+                Live Console
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('board')}
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                  mode === 'board'
+                    ? 'bg-[#2FB463] text-white'
+                    : 'text-[#86909C] hover:text-[#F2F4F6]'
+                }`}
+              >
+                <Columns3 className="h-3.5 w-3.5" />
+                Status Board
+              </button>
+            </div>
 
-          {canPlan && (
-            <Button
-              variant="outline"
-              size="sm"
-              icon={<Layers className="h-3.5 w-3.5 text-[#2FB463]" />}
-              onClick={() => setActiveSection('production_planning')}
-            >
-              Planning
-            </Button>
-          )}
+            {canPlan && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="shrink-0"
+                icon={<Layers className="h-3.5 w-3.5 text-[#2FB463]" />}
+                onClick={() => setActiveSection('production_planning')}
+              >
+                Planning
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -1265,149 +1259,6 @@ export function ProductionPage() {
                     </Button>
                   </div>
                 </div>
-
-                {/* SHOWSTOPPER: LIVE ANIMATED FACTORY CONVEYOR TRACK */}
-                {(() => {
-                  const activeIdxRaw = selectedWo.stages.findIndex(
-                    (s) => s.status === 'in_progress' || s.status === 'on_hold'
-                  );
-                  const pendingIdxRaw = selectedWo.stages.findIndex((s) => s.status === 'pending');
-                  const currentIdx =
-                    activeIdxRaw >= 0
-                      ? activeIdxRaw
-                      : pendingIdxRaw >= 0
-                        ? pendingIdxRaw
-                        : selectedWo.stages.length - 1;
-                  const currentStage = selectedWo.stages[currentIdx];
-                  const allComplete = sum.completedStages === sum.totalStages;
-
-                  return (
-                    <div className="rounded-2xl bg-[#121314] border border-[#262B31] p-4 sm:p-5 space-y-4 overflow-hidden relative">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <MapPin className={`h-4 w-4 shrink-0 ${allComplete ? 'text-[#2FB463]' : isDelayed ? 'text-[#FF5A5D]' : 'text-[#3B82F6]'}`} />
-                          <p className="text-xs sm:text-sm font-semibold text-[#F2F4F6] truncate">
-                            {allComplete ? (
-                              <>Completed! Ready at <span className="text-[#2FB463]">Final Dispatch</span></>
-                            ) : currentStage?.status === 'on_hold' ? (
-                              <>Paused at <span className="text-[#FF5A5D]">Step {currentStage.sequence}: {currentStage.name}</span></>
-                            ) : currentStage?.status === 'in_progress' ? (
-                              <>Running at <span className="text-[#3B82F6]">Step {currentStage.sequence}: {currentStage.name}</span></>
-                            ) : (
-                              <>Waiting at <span className="text-[#2FB463]">Step {currentStage?.sequence}: {currentStage?.name}</span></>
-                            )}
-                          </p>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#86909C] shrink-0">
-                          Station {Math.min(sum.completedStages + 1, sum.totalStages)} of {sum.totalStages}
-                        </span>
-                      </div>
-
-                      {/* Animated Horizontal Conveyor Rail */}
-                      <div className="overflow-x-auto pb-1 scroll-smooth">
-                        <div className="min-w-[460px] flex items-start justify-between relative pt-6">
-                          {selectedWo.stages.map((st, idx) => {
-                            const isDoneSt = st.status === 'completed';
-                            const isRunSt = st.status === 'in_progress';
-                            const isHoldSt = st.status === 'on_hold';
-                            const isHere = !allComplete && idx === currentIdx;
-                            const isLast = idx === selectedWo.stages.length - 1;
-                            const prevDoneRail = isDoneSt;
-                            const activeRail =
-                              !allComplete &&
-                              idx < currentIdx &&
-                              selectedWo.stages[idx + 1]?.status === 'in_progress';
-
-                            return (
-                              <div key={st.id} className="flex-1 flex flex-col items-center relative">
-                                {/* Floating "NOW" Beacon */}
-                                {isHere && (
-                                  <span
-                                    className={`now-beacon absolute -top-6 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase tracking-wider shadow-lg whitespace-nowrap ${
-                                      isHoldSt
-                                        ? 'bg-[#E0181B] text-white'
-                                        : isRunSt
-                                          ? 'bg-[#3B82F6] text-white'
-                                          : 'bg-[#2FB463] text-white'
-                                    }`}
-                                  >
-                                    {isHoldSt ? 'HOLD' : isRunSt ? 'LIVE NOW' : 'NEXT'}
-                                  </span>
-                                )}
-
-                                {/* Connecting Conveyor Rail to Next Station */}
-                                {!isLast && (
-                                  <div className="absolute top-[19px] left-[calc(50%+18px)] right-[calc(-50%+18px)] h-[4px] rounded-full bg-[#24282E] overflow-hidden">
-                                    {activeRail ? (
-                                      <div className="relative h-full w-full flow-conveyor-x">
-                                        <span className="live-packet-dot" />
-                                      </div>
-                                    ) : prevDoneRail ? (
-                                      <div className="h-full w-full flow-conveyor-green-x" />
-                                    ) : null}
-                                  </div>
-                                )}
-
-                                {/* Station Node */}
-                                <button
-                                  type="button"
-                                  onClick={() => canUpdateStage && openStageUpdate(selectedWo, st, idx)}
-                                  title={`${st.name} · ${st.assignedOperator} (${st.machine})`}
-                                  className={`relative z-10 h-10 w-10 rounded-full border-2 flex items-center justify-center transition-transform duration-200 hover:scale-110 ${
-                                    isDoneSt
-                                      ? 'bg-[#2FB463] border-[#2FB463] text-white shadow-[0_0_16px_-2px_rgba(47,180,99,0.75)]'
-                                      : isHoldSt
-                                        ? 'bg-[#E0181B] border-[#E0181B] text-white live-radar-red'
-                                        : isRunSt
-                                          ? 'bg-[#3B82F6] border-[#3B82F6] text-white live-radar-blue'
-                                          : isHere
-                                            ? 'bg-[#17191B] border-[#2FB463] text-[#2FB463]'
-                                            : 'bg-[#17191B] border-[#343C46] text-[#86909C]'
-                                  }`}
-                                >
-                                  {isDoneSt ? (
-                                    <Check className="h-4 w-4 stroke-[2.5]" />
-                                  ) : isHoldSt ? (
-                                    <AlertTriangle className="h-4 w-4" />
-                                  ) : isRunSt ? (
-                                    <Cog className="h-4 w-4 gear-spin-slow" />
-                                  ) : (
-                                    <span className="font-mono text-xs font-bold">{st.sequence}</span>
-                                  )}
-                                </button>
-
-                                {/* Clean 2-Line Station Label (zero ugly "..." clipping) */}
-                                <p
-                                  className={`mt-2 text-[11px] font-semibold text-center leading-snug px-1 max-w-[116px] ${
-                                    isDoneSt
-                                      ? 'text-[#2FB463]'
-                                      : isRunSt
-                                        ? 'text-[#3B82F6]'
-                                        : isHoldSt
-                                          ? 'text-[#FF5A5D]'
-                                          : 'text-[#86909C]'
-                                  }`}
-                                >
-                                  {st.name}
-                                </p>
-                                <p className="text-[10px] font-mono text-[#86909C] mt-0.5">
-                                  {isDoneSt
-                                    ? formatNumber(st.producedQty)
-                                    : isRunSt || isHoldSt
-                                      ? `${formatNumber(st.producedQty)}/${formatNumber(st.inputQty)}`
-                                      : '—'}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      <p className="sm:hidden text-center text-[10px] font-mono text-[#86909C] -mt-2">
-                        ← Swipe stations →
-                      </p>
-                    </div>
-                  );
-                })()}
 
                 {/* Sleek Single-Row 4-Metric Strip (clean 2x2 borders on mobile, 4x1 on tablet+) */}
                 <div className="rounded-xl bg-[#121314] border border-[#262B31] grid grid-cols-2 sm:grid-cols-4 overflow-hidden">

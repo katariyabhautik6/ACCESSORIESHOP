@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import {
   AlertOctagon,
-  ArrowRight,
   ClipboardList,
   Factory,
 } from 'lucide-react';
@@ -73,29 +72,6 @@ export function ProductionManagerDashboard() {
 
   return (
     <div className="space-y-5 anim-rise">
-      {/* Plant Control Header */}
-      <div className="rounded-2xl bg-[#17191B] border border-[#272C32] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-panel">
-        <div>
-          <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#E59D2C] font-bold">
-            Manufacturing Operations · {db.settings.activeShift}
-          </p>
-          <h2 className="font-display text-xl font-bold text-[#F2F4F6] mt-1">
-            Plant Floor Scheduling &amp; Line Efficiency
-          </h2>
-          <p className="text-xs text-[#86909C] mt-0.5">
-            Monitor multi-line efficiency radar, balance stages, and clear QC/material bottlenecks.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" icon={<Factory className="h-4 w-4" />} onClick={() => setActiveSection('production')}>
-            Track Stages
-          </Button>
-          <Button variant="primary" icon={<ClipboardList className="h-4 w-4" />} onClick={() => setActiveSection('production_planning')}>
-            Production Planning
-          </Button>
-        </div>
-      </div>
-
       {/* 4 Real-Photo Ops KPI Tiles */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
         <MetricTile
@@ -245,13 +221,18 @@ export function ProductionManagerDashboard() {
 
       {/* Live Work Orders Health Matrix */}
       <Card padded={false}>
-        <div className="p-5 border-b border-[#24282E] flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-[#24282E] flex flex-wrap items-center justify-between gap-2.5">
           <h3 className="font-display font-semibold text-sm text-[#F2F4F6]">
             Active Work Orders &amp; Stage Completion
           </h3>
-          <Button variant="ghost" size="sm" onClick={() => setActiveSection('production')}>
-            Open Tracking <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="secondary" size="sm" icon={<Factory className="h-3.5 w-3.5" />} onClick={() => setActiveSection('production')}>
+              Track Stages
+            </Button>
+            <Button variant="primary" size="sm" icon={<ClipboardList className="h-3.5 w-3.5" />} onClick={() => setActiveSection('production_planning')}>
+              Planning
+            </Button>
+          </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 p-5">
           {db.workOrders
