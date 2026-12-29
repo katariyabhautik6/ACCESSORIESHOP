@@ -1,7 +1,7 @@
 import { UserRole } from '../../types/erp';
 
 /**
- * Editorial flat-lay artwork showcasing A-SHOP INDIA's 7 garment accessories:
+ * Editorial flat-lay artwork showcasing ACCESSORIES SHOP's 7 garment accessories:
  * PU Labels, Woven Labels, Hang Tags, Buttons, Metal ID, Threads & Zippers.
  */
 export function BrandHeroArtwork({ isLight }: { isLight: boolean }) {
@@ -11,10 +11,11 @@ export function BrandHeroArtwork({ isLight }: { isLight: boolean }) {
 
   return (
     <svg
-      viewBox="0 0 420 460"
-      className="w-full h-full object-cover"
+      viewBox="0 16 420 364"
+      preserveAspectRatio="xMidYMid slice"
+      className="w-full h-full block"
       fill="none"
-      aria-label="A-SHOP INDIA Garment Accessories Showcase"
+      aria-label="ACCESSORIES SHOP Garment Accessories Showcase"
     >
       <defs>
         <linearGradient id="leatherGrad" x1="0" y1="0" x2="1" y2="1">
@@ -120,10 +121,13 @@ export function BrandHeroArtwork({ isLight }: { isLight: boolean }) {
           strokeWidth="1.6"
           strokeDasharray="6 4"
         />
-        {/* Subtle embossed emblem */}
-        <circle cx="106" cy="57" r="26" fill="none" stroke="#3D2412" strokeOpacity="0.55" strokeWidth="2" />
-        <path d="M106 39L121 71H112L106 58L100 71H91L106 39Z" fill="#3D2412" fillOpacity="0.65" />
-        <rect x="98" y="61" width="16" height="4.5" rx="1" fill="#2FB463" fillOpacity="0.88" />
+        {/* Subtle embossed brand emblem */}
+        <circle cx="106" cy="57" r="28" fill="none" stroke="#3D2412" strokeOpacity="0.52" strokeWidth="1.8" />
+        <g transform="translate(83, 34) scale(0.46)">
+          <path d="M 45.93 12.68 C 46.17 29.55, 46.67 46.01, 46.42 57.94 C 46.09 66.42, 38.27 70.53, 16.88 73.33 C 33.09 67.57, 43.21 46.01, 45.93 12.68 Z" fill="#2A170B" fillOpacity="0.72" />
+          <path d="M 52.76 30.37 C 49.55 41.07, 47.65 49.71, 47.98 56.71 C 48.56 62.96, 59.26 67.24, 93.00 84.85 C 69.55 69.46, 56.79 52.59, 52.76 30.37 Z" fill="#D4AF1E" fillOpacity="0.88" />
+          <path d="M 7.00 87.32 C 27.99 76.87, 39.51 64.11, 49.63 64.11 C 58.93 64.11, 67.08 74.40, 72.84 82.05 C 58.85 73.33, 34.16 75.80, 7.00 87.32 Z" fill="#3C746B" fillOpacity="0.9" />
+        </g>
         {/* 4 corner rivets */}
         <circle cx="22" cy="22" r="3" fill="#4E311B" />
         <circle cx="190" cy="22" r="3" fill="#4E311B" />
@@ -177,15 +181,14 @@ export function BrandHeroArtwork({ isLight }: { isLight: boolean }) {
         <circle cx="23" cy="23" r="2" fill="#1F2429" />
       </g>
 
-      {/* Soft bottom vignette for clean brand title contrast */}
+      {/* Soft bottom vignette blending smoothly into the brand footer */}
       <defs>
         <linearGradient id="bottomScrim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={isLight ? '#FFFFFF' : '#121314'} stopOpacity="0" />
-          <stop offset="62%" stopColor={isLight ? '#FFFFFF' : '#121314'} stopOpacity={isLight ? '0.88' : '0.86'} />
-          <stop offset="100%" stopColor={isLight ? '#FFFFFF' : '#121314'} stopOpacity="0.98" />
+          <stop offset="0%" stopColor={isLight ? '#FFFFFF' : '#17191B'} stopOpacity="0" />
+          <stop offset="100%" stopColor={isLight ? '#FFFFFF' : '#17191B'} stopOpacity="0.92" />
         </linearGradient>
       </defs>
-      <rect x="0" y="310" width="420" height="150" fill="url(#bottomScrim)" />
+      <rect x="0" y="330" width="420" height="54" fill="url(#bottomScrim)" />
     </svg>
   );
 }

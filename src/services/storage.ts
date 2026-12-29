@@ -5,6 +5,23 @@ const DB_KEY = 'ashop_india_erp_db_v1';
 const AUTH_KEY = 'ashop_india_erp_session_v1';
 const NAV_KEY = 'ashop_india_erp_active_section_v1';
 
+/**
+ * Returns true only when the current document was loaded via browser refresh/reload.
+ * Fresh opens, new tabs, and link/address-bar navigations return false so the Login page shows first.
+ */
+function isReloadNavigation(): boolean {
+  try {
+    const entries = window.performance?.getEntriesByType?.('navigation');
+    if (entries && entries.length > 0) {
+      return (entries[0] as PerformanceNavigationTiming).type === 'reload';
+    }
+    // Legacy fallback for older browsers
+    return window.performance?.navigation?.type === 1;
+  } catch {
+    return false;
+  }
+}
+
 export function loadDatabase(): ERPDatabase {
   try {
     const raw = window.localStorage.getItem(DB_KEY);
@@ -43,12 +60,21 @@ export function resetDatabase(): ERPDatabase {
 
 export function loadSession(): AuthUser | null {
   try {
-    const raw = window.localStorage.getItem(AUTH_KEY);
+    // Clear any legacy persistent session left in localStorage
+    window.localStorage.removeItem(AUTH_KEY);
+
+    if (!isReloadNavigation()) {
+      window.sessionStorage.removeItem(AUTH_KEY);
+      window.sessionStorage.removeItem(NAV_KEY);
+      return null;
+    }
+
+    const raw = window.sessionStorage.getItem(AUTH_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as AuthUser;
     // Remove deprecated Production Operator session safely
     if (parsed?.role === 'production_operator') {
-      window.localStorage.removeItem(AUTH_KEY);
+      window.sessionStorage.removeItem(AUTH_KEY);
       return null;
     }
     return parsed;
@@ -59,19 +85,22 @@ export function loadSession(): AuthUser | null {
 
 export function saveSession(user: AuthUser | null): void {
   try {
+    window.localStorage.removeItem(AUTH_KEY);
     if (!user) {
-      window.localStorage.removeItem(AUTH_KEY);
+      window.sessionStorage.removeItem(AUTH_KEY);
     } else {
-      window.localStorage.setItem(AUTH_KEY, JSON.stringify(user));
+      window.sessionStorage.setItem(AUTH_KEY, JSON.stringify(user));
     }
   } catch (err) {
-    console.error('Failed to persist session to LocalStorage:', err);
+    console.error('Failed to persist session to SessionStorage:', err);
   }
 }
 
 export function loadActiveSection(): NavSection | null {
   try {
-    const raw = window.localStorage.getItem(NAV_KEY);
+    window.localStorage.removeItem(NAV_KEY);
+    if (!isReloadNavigation()) return null;
+    const raw = window.sessionStorage.getItem(NAV_KEY);
     return raw ? (raw as NavSection) : null;
   } catch {
     return null;
@@ -80,7 +109,8 @@ export function loadActiveSection(): NavSection | null {
 
 export function saveActiveSection(section: NavSection): void {
   try {
-    window.localStorage.setItem(NAV_KEY, section);
+    window.localStorage.removeItem(NAV_KEY);
+    window.sessionStorage.setItem(NAV_KEY, section);
   } catch {
     // ignore storage errors
   }

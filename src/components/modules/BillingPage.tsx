@@ -10,6 +10,7 @@ import { useERP } from '../../context/ERPContext';
 import { Invoice } from '../../types/erp';
 import {
   Badge,
+  BrandLogo,
   Button,
   Card,
   Input,
@@ -283,10 +284,8 @@ export function BillingPage() {
           <div className="rounded-xl bg-[#121314] border border-[#2C3239] p-6 space-y-5 text-xs">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#272C32] pb-4">
               <div>
-                <p className="font-display text-lg font-bold text-[#F2F4F6]">
-                  A-SHOP <span className="text-[#2FB463]">INDIA</span>
-                </p>
-                <p className="text-[#86909C] mt-1">{db.settings.plantName}</p>
+                <BrandLogo size="sm" />
+                <p className="text-[#86909C] mt-2">{db.settings.plantName}</p>
                 <p className="text-[#86909C]">{db.settings.location}</p>
                 <p className="font-mono text-[#C0C7D0] mt-1">GSTIN: {db.settings.gstin}</p>
               </div>

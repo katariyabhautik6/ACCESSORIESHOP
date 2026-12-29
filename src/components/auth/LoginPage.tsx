@@ -11,7 +11,7 @@ import {
 import { useERP } from '../../context/ERPContext';
 import { useTheme } from '../../context/ThemeContext';
 import { ROLE_DEFINITIONS, ROLE_ORDER, UserRole } from '../../types/erp';
-import { Button, Input, ThemeToggle } from '../ui';
+import { BrandLogo, Button, Input, ThemeToggle } from '../ui';
 import { BrandHeroArtwork, RoleIllustration } from './LoginArtwork';
 
 export function LoginPage() {
@@ -77,18 +77,16 @@ export function LoginPage() {
       )}
 
       <main className="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-stretch pt-12 sm:pt-0">
-        {/* Left Panel — Artwork & Wordmark stacked cleanly on mobile (zero overlap!) */}
-        <section className="lg:col-span-5 relative rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel overflow-hidden flex flex-col justify-end lg:min-h-[520px] select-none">
-          <div className="relative h-[160px] sm:h-[240px] lg:absolute lg:inset-0 lg:h-auto overflow-hidden">
+        {/* Left Panel — Artwork cleanly stacked above dedicated brand lockup zone (zero overlap!) */}
+        <section className="lg:col-span-5 relative rounded-2xl bg-[#17191B] border border-[#272C32] shadow-panel overflow-hidden flex flex-col lg:min-h-[520px] select-none">
+          <div className="relative h-[180px] sm:h-[250px] lg:flex-1 lg:min-h-[260px] lg:h-auto overflow-hidden">
             <BrandHeroArtwork isLight={isLight} />
           </div>
 
-          {/* Clean minimal bottom wordmark */}
-          <div className="relative z-10 px-4 py-4 sm:p-7 lg:p-8 text-center bg-[#17191B] lg:bg-transparent">
-            <h1 className="font-display text-2xl sm:text-[32px] lg:text-[36px] font-bold tracking-[0.06em] leading-none text-[#F2F4F6]">
-              A-SHOP <span className="text-[#2FB463]">INDIA</span>
-            </h1>
-            <p className="mt-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#86909C] leading-relaxed">
+          {/* Clean brand logo & wordmark lockup */}
+          <div className="relative z-10 px-4 py-5 sm:px-7 sm:py-6 lg:py-7 flex flex-col items-center text-center bg-[#17191B] border-t border-[#272C32]/70 shrink-0">
+            <BrandLogo layout="stacked" size="lg" />
+            <p className="mt-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#86909C] leading-relaxed">
               Labels · Tags · Buttons · Metal ID · Threads · Zippers
             </p>
           </div>

@@ -112,6 +112,10 @@ html.light .bg-\[\#121314\]\/92 {
   background-color: #F3F5F7 !important;
 }
 
+html.light .bg-\[\#121314\]\/95 {
+  background-color: rgba(243, 245, 247, 0.95) !important;
+}
+
 html.light .bg-\[\#141618\] {
   background-color: #EEF1F4 !important;
 }
@@ -126,14 +130,26 @@ html.light .bg-\[\#181B1F\] {
 }
 
 html.light .bg-\[\#1D2024\],
+html.light .bg-\[\#1D2024\]\/70,
 html.light .bg-\[\#1B1E22\],
-html.light .bg-\[\#1A1D21\] {
+html.light .bg-\[\#1B1E21\],
+html.light .bg-\[\#1A1D21\],
+html.light .bg-\[\#191C20\],
+html.light .bg-\[\#21252B\] {
   background-color: #EFF2F5 !important;
 }
 
 html.light .bg-\[\#24282E\],
+html.light .bg-\[\#23282E\],
+html.light .bg-\[\#262B31\],
+html.light .bg-\[\#272C32\],
+html.light .bg-\[\#2A3038\],
 html.light .bg-\[\#1C2025\] {
   background-color: #E5E9EE !important;
+}
+
+html.light .bg-\[\#343C46\] {
+  background-color: #CBD5E1 !important;
 }
 
 html.light .bg-\[\#161D18\] {
@@ -152,9 +168,11 @@ html.light .bg-\[\#1E1A13\] {
 html.light .hover\:bg-\[\#1B1E22\]:hover,
 html.light .hover\:bg-\[\#1B1E21\]:hover,
 html.light .hover\:bg-\[\#1D2024\]:hover,
+html.light .hover\:bg-\[\#1D2024\]\/70:hover,
 html.light .hover\:bg-\[\#191C20\]:hover,
 html.light .hover\:bg-\[\#1A1D21\]:hover,
 html.light .hover\:bg-\[\#21252B\]:hover,
+html.light .hover\:bg-\[\#23282E\]:hover,
 html.light .hover\:bg-\[\#24282E\]:hover,
 html.light .hover\:bg-\[\#262B31\]:hover {
   background-color: #E8ECF1 !important;
@@ -162,26 +180,32 @@ html.light .hover\:bg-\[\#262B31\]:hover {
 
 /* Crisp light borders — eliminate all dark border lines in Light Mode */
 html.light .border-\[\#24282E\],
+html.light .border-\[\#24282E\]\/70,
 html.light .border-\[\#252A30\],
 html.light .border-\[\#262B31\],
 html.light .border-\[\#272C32\],
+html.light .border-\[\#272C32\]\/70,
 html.light .border-\[\#23272D\],
 html.light .border-\[\#22262C\],
 html.light .border-\[\#22272D\],
 html.light .border-\[\#1F2328\],
 html.light .border-\[\#1E2228\],
+html.light .border-\[\#1E2228\]\/80,
 html.light .border-\[\#2A3038\],
 html.light .border-\[\#2B3139\],
 html.light .border-\[\#2C3239\],
 html.light .border-\[\#2D333B\],
 html.light .border-\[\#2E343C\],
 html.light .border-\[\#2F353D\],
+html.light .border-\[\#31373F\],
 html.light .border-\[\#323942\],
 html.light .border-\[\#343A42\],
 html.light .border-\[\#343C46\],
 html.light .border-\[\#39414B\],
 html.light .border-\[\#39424C\],
+html.light .border-\[\#3A424C\],
 html.light .border-\[\#3A434E\],
+html.light .border-\[\#3C4550\],
 html.light .border-\[\#3D454F\],
 html.light .border-\[\#49515A\],
 html.light .divide-\[\#23272D\]> :not([hidden])~ :not([hidden]),
@@ -191,9 +215,12 @@ html.light .divide-\[\#24282E\]> :not([hidden])~ :not([hidden]) {
   border-color: #E2E7EE !important;
 }
 
+html.light .hover\:border-\[\#31373F\]:hover,
 html.light .hover\:border-\[\#39414B\]:hover,
 html.light .hover\:border-\[\#39424C\]:hover,
-html.light .hover\:border-\[\#3A434E\]:hover {
+html.light .hover\:border-\[\#3A424C\]:hover,
+html.light .hover\:border-\[\#3A434E\]:hover,
+html.light .hover\:border-\[\#3C4550\]:hover {
   border-color: #CBD5E1 !important;
 }
 
@@ -262,6 +289,34 @@ html.light .hover\:border-\[\#3A434E\]:hover {
 
 .sidebar-nav-inactive:hover {
   color: #FFFFFF;
+}
+
+.brand-wordmark {
+  color: #F2F4F6;
+}
+
+.brand-subword {
+  color: #E2BE2A;
+}
+
+.brand-mark-badge {
+  background-color: #FAF8F2;
+  border: 1px solid rgba(205, 168, 0, 0.35);
+  box-shadow: 0 2px 14px -4px rgba(205, 168, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html.light .brand-wordmark {
+  color: #1F1A17 !important;
+}
+
+html.light .brand-subword {
+  color: #2E5F57 !important;
+}
+
+html.light .brand-mark-badge {
+  background-color: #FAF8F2 !important;
+  border: 1px solid #E2D9C2 !important;
+  box-shadow: 0 1px 2px rgba(31, 26, 23, 0.06), 0 6px 14px -8px rgba(31, 26, 23, 0.16) !important;
 }
 
 html.light .sidebar-nav-inactive {
@@ -345,6 +400,14 @@ html.light .text-\[\#94A3B8\] {
   color: #334155 !important;
 }
 
+html.light .text-\[\#9EC0DF\] {
+  color: #2B547A !important;
+}
+
+html.light .text-\[\#7EAAD4\] {
+  color: #2E6699 !important;
+}
+
 /* Subtle light card elevation shadow */
 html.light .shadow-panel {
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px -12px rgba(16, 24, 40, 0.12) !important;
@@ -381,6 +444,10 @@ html.light .placeholder-\[\#6E7781\]::placeholder {
 html.light .hover\:text-\[\#F2F4F6\]:hover,
 html.light .hover\:text-white:hover {
   color: #121314 !important;
+}
+
+html.light .hover\:bg-\[\#E0181B\].hover\:text-white:hover {
+  color: #FFFFFF !important;
 }
 
 html.light .bg-\[\#2FB463\] {

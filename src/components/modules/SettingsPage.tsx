@@ -346,14 +346,23 @@ export function SettingsPage() {
                   : 'border-[#272C32] hover:border-[#3A434E]'
               }`}
             >
-              <div className="h-24 rounded-xl bg-[#121314] border border-[#272C32] p-3 flex flex-col justify-between">
+              <div
+                style={{ backgroundColor: '#121314', borderColor: '#272C32' }}
+                className="h-24 rounded-xl border p-3 flex flex-col justify-between"
+              >
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#2FB463]" />
-                  <span className="h-2 w-14 rounded-full bg-[#272C32]" />
+                  <span style={{ backgroundColor: '#272C32' }} className="h-2 w-14 rounded-full" />
                 </div>
                 <div className="flex gap-2">
-                  <div className="h-8 flex-1 rounded-lg bg-[#17191B] border border-[#272C32]" />
-                  <div className="h-8 flex-1 rounded-lg bg-[#17191B] border border-[#272C32]" />
+                  <div
+                    style={{ backgroundColor: '#17191B', borderColor: '#272C32' }}
+                    className="h-8 flex-1 rounded-lg border"
+                  />
+                  <div
+                    style={{ backgroundColor: '#17191B', borderColor: '#272C32' }}
+                    className="h-8 flex-1 rounded-lg border"
+                  />
                 </div>
               </div>
               <div className="flex items-center justify-between mt-3">

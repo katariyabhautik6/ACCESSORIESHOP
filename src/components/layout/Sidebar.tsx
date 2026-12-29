@@ -78,28 +78,18 @@ export function Sidebar({
         {/* Brand header */}
         <div
           className={`h-[72px] flex items-center ${
-            isNarrow ? 'justify-center px-2' : 'justify-between px-4'
-          } shrink-0`}
+            isNarrow ? 'justify-center px-2' : 'justify-between gap-2 px-4'
+          } shrink-0 border-b border-[#1E2228]/80`}
         >
           <BrandLogo compact={isNarrow} size="sm" />
-          {isMobile ? (
+          {isMobile && (
             <button
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-[#86909C] hover:text-[#F2F4F6] hover:bg-[#1D2024]"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-[#86909C] hover:text-[#F2F4F6] hover:bg-[#1D2024] shrink-0"
             >
               <X className="h-4 w-4" />
             </button>
-          ) : (
-            !isNarrow && (
-              <button
-                onClick={onToggleCollapse}
-                aria-label="Collapse sidebar"
-                className="h-7 w-7 rounded-md flex items-center justify-center text-[#6E7781] hover:text-[#F2F4F6] hover:bg-[#1D2024] transition-colors"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-            )
           )}
         </div>
 
@@ -153,18 +143,6 @@ export function Sidebar({
             );
           })}
         </nav>
-
-        {isNarrow && (
-          <div className="p-3 border-t border-[#1E2228] shrink-0">
-            <button
-              onClick={onToggleCollapse}
-              aria-label="Expand sidebar"
-              className="w-full h-9 rounded-lg flex items-center justify-center text-[#86909C] hover:text-[#F2F4F6] hover:bg-[#1D2024]"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
       </div>
     );
   };
@@ -172,11 +150,26 @@ export function Sidebar({
   return (
     <>
       <aside
-        className={`hidden lg:block shrink-0 h-screen sticky top-0 transition-[width] duration-200 ease-out z-20 ${
+        className={`hidden lg:block shrink-0 h-screen sticky top-0 transition-[width] duration-200 ease-out z-[35] ${
           collapsed ? 'w-[74px]' : 'w-[244px]'
         }`}
       >
         {renderContent(false)}
+
+        {/* Single sidebar collapse/expand toggle on the sidebar border seam */}
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="hidden lg:flex items-center justify-center absolute top-[36px] -translate-y-1/2 -right-3 z-40 h-6 w-6 rounded-full bg-[#17191B] border border-[#2C3239] text-[#86909C] hover:text-[#2FB463] hover:border-[#2FB463] shadow-[0_2px_8px_rgba(0,0,0,0.28)] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2FB463]"
+        >
+          {collapsed ? (
+            <ChevronRight className="h-3.5 w-3.5" />
+          ) : (
+            <ChevronLeft className="h-3.5 w-3.5" />
+          )}
+        </button>
       </aside>
 
       {mobileOpen && (

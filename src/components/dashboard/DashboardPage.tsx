@@ -301,7 +301,7 @@ export function DashboardPage() {
                     stroke="#2FB463"
                     strokeWidth={2.5}
                     fill="url(#refEmeraldGrad)"
-                    dot={{ r: 3.5, fill: '#121314', stroke: '#4CE088', strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: isLight ? '#FFFFFF' : '#121314', stroke: '#4CE088', strokeWidth: 2 }}
                     activeDot={{ r: 5.5, fill: '#2FB463', stroke: '#FFFFFF', strokeWidth: 2 }}
                   />
                 </AreaChart>
