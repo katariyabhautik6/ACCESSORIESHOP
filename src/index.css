@@ -1,0 +1,500 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #121314;
+  --bg-surface: #17191B;
+  --bg-elevated: #1D2024;
+  --border-subtle: #272C32;
+  --accent-green: #2FB463;
+  --accent-red: #E0181B;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+    background-color: #121314;
+    color: #F2F4F6;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2D333B #121314;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #121314;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2D333B;
+    border-radius: 9999px;
+    border: 2px solid #121314;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3D454F;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle industrial precision grid backdrop */
+.industrial-grid {
+  background-color: #121314;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.industrial-surface {
+  background: linear-gradient(180deg, rgba(29, 32, 36, 0.86) 0%, rgba(23, 25, 27, 0.96) 100%);
+  border: 1px solid #272C32;
+}
+
+.industrial-rule {
+  background: linear-gradient(90deg, rgba(47, 180, 99, 0.65) 0%, rgba(47, 180, 99, 0.08) 55%, transparent 100%);
+}
+
+/* =====================================================================
+   LIGHT MODE — crisp architectural slate theme keeping #2FB463 & #E0181B
+   ===================================================================== */
+html.light,
+html.light body,
+html.light #root {
+  background-color: #F3F5F7 !important;
+  color: #14191F !important;
+}
+
+html.light * {
+  scrollbar-color: #C5CDD6 #F3F5F7;
+}
+html.light *::-webkit-scrollbar-track {
+  background: #F3F5F7;
+}
+html.light *::-webkit-scrollbar-thumb {
+  background: #C5CDD6;
+  border-color: #F3F5F7;
+}
+
+html.light .industrial-grid {
+  background-color: #F3F5F7 !important;
+  background-image:
+    linear-gradient(to right, rgba(18, 19, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 19, 20, 0.04) 1px, transparent 1px);
+}
+
+/* Background elevations in light mode */
+html.light .bg-\[\#121314\],
+html.light .bg-\[\#121314\]\/92 {
+  background-color: #F3F5F7 !important;
+}
+html.light .bg-\[\#141618\] {
+  background-color: #EEF1F4 !important;
+}
+html.light .bg-\[\#17191B\],
+html.light .bg-\[\#17191B\]\/90 {
+  background-color: #FFFFFF !important;
+}
+html.light .bg-\[\#181B1F\] {
+  background-color: #FFFFFF !important;
+}
+html.light .bg-\[\#1D2024\],
+html.light .bg-\[\#1B1E22\],
+html.light .bg-\[\#1A1D21\] {
+  background-color: #EFF2F5 !important;
+}
+html.light .bg-\[\#24282E\],
+html.light .bg-\[\#1C2025\] {
+  background-color: #E5E9EE !important;
+}
+html.light .bg-\[\#161D18\] {
+  background-color: #ECFDF3 !important;
+}
+html.light .bg-\[\#1F1516\] {
+  background-color: #FEF2F2 !important;
+}
+html.light .bg-\[\#1E1A13\] {
+  background-color: #FFFBEB !important;
+}
+
+/* Hover surface transitions */
+html.light .hover\:bg-\[\#1B1E22\]:hover,
+html.light .hover\:bg-\[\#1B1E21\]:hover,
+html.light .hover\:bg-\[\#1D2024\]:hover,
+html.light .hover\:bg-\[\#191C20\]:hover,
+html.light .hover\:bg-\[\#1A1D21\]:hover,
+html.light .hover\:bg-\[\#21252B\]:hover,
+html.light .hover\:bg-\[\#24282E\]:hover,
+html.light .hover\:bg-\[\#262B31\]:hover {
+  background-color: #E8ECF1 !important;
+}
+
+/* Crisp light borders */
+html.light .border-\[\#24282E\],
+html.light .border-\[\#252A30\],
+html.light .border-\[\#262B31\],
+html.light .border-\[\#272C32\],
+html.light .border-\[\#23272D\],
+html.light .border-\[\#22272D\],
+html.light .border-\[\#1F2328\],
+html.light .border-\[\#2A3038\],
+html.light .border-\[\#2C3239\],
+html.light .border-\[\#2D333B\],
+html.light .border-\[\#2E343C\],
+html.light .border-\[\#2F353D\],
+html.light .border-\[\#343A42\],
+html.light .divide-\[\#23272D\] > :not([hidden]) ~ :not([hidden]),
+html.light .divide-\[\#22272D\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #DCE1E7 !important;
+}
+
+/* Smooth dashboard entrance & polish animations */
+@keyframes riseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerMove {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(47, 180, 99, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(47, 180, 99, 0);
+  }
+}
+
+.anim-rise {
+  animation: riseIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-delay-1 { animation-delay: 0.04s; }
+.anim-delay-2 { animation-delay: 0.09s; }
+.anim-delay-3 { animation-delay: 0.14s; }
+.anim-delay-4 { animation-delay: 0.19s; }
+.anim-delay-5 { animation-delay: 0.24s; }
+
+.sidebar-nav-inactive {
+  color: #D8DFE8;
+}
+.sidebar-nav-inactive:hover {
+  color: #FFFFFF;
+}
+html.light .sidebar-nav-inactive {
+  color: #14191F !important;
+  font-weight: 500;
+}
+html.light .sidebar-nav-inactive:hover {
+  color: #0B0F14 !important;
+}
+
+.bar-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: shimmerMove 3.4s ease-in-out infinite;
+}
+
+/* Light ink hierarchy — AAA crisp contrast, zero blur/washed text */
+html.light .text-\[\#F2F4F6\],
+html.light .text-\[\#E5E9EE\],
+html.light .text-\[\#E3E7EC\] {
+  color: #111820 !important;
+}
+html.light .text-\[\#C0C7D0\],
+html.light .text-\[\#C6CED8\],
+html.light .text-\[\#A6B0BC\],
+html.light .text-\[\#A4AFBC\],
+html.light .text-\[\#A2ACB8\],
+html.light .text-\[\#9AA4B0\] {
+  color: #1B232C !important;
+}
+html.light .text-\[\#86909C\],
+html.light .text-\[\#6E7781\],
+html.light .text-\[\#5B646F\],
+html.light .text-\[\#49515A\] {
+  color: #4D5866 !important;
+}
+html.light .text-\[\#43D67B\] {
+  color: #197A40 !important;
+}
+html.light .text-\[\#FF6467\],
+html.light .text-\[\#FF6B6D\],
+html.light .text-\[\#FF5A5D\],
+html.light .text-\[\#FF4D50\] {
+  color: #B91215 !important;
+}
+html.light .text-\[\#F3BA59\] {
+  color: #B4690E !important;
+}
+html.light .text-\[\#D69B66\] { color: #8A5424 !important; }
+html.light .text-\[\#E2B862\] { color: #8E6514 !important; }
+html.light .text-\[\#2DD4BF\] { color: #0E7473 !important; }
+html.light .text-\[\#A78BFA\] { color: #5B21B6 !important; }
+html.light .text-\[\#94A3B8\] { color: #334155 !important; }
+
+/* Subtle light card elevation shadow */
+html.light .shadow-panel {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px -12px rgba(16, 24, 40, 0.12) !important;
+}
+
+/* Keep hero photo overlay text crisp white even in light mode */
+html.light .keep-dark-ink,
+html.light .keep-dark-ink * {
+  color: inherit !important;
+}
+html.light .keep-dark-surface {
+  background-color: #121314 !important;
+  color: #F2F4F6 !important;
+}
+html.light .keep-dark-surface .hero-title {
+  color: #FFFFFF !important;
+}
+html.light .keep-dark-surface .hero-accent {
+  color: #2FB463 !important;
+}
+html.light .keep-dark-surface .hero-sub {
+  color: #C9D2DC !important;
+}
+html.light .placeholder-\[\#5B646F\]::placeholder,
+html.light .placeholder-\[\#6E7781\]::placeholder {
+  color: #84909D !important;
+}
+html.light .hover\:text-\[\#F2F4F6\]:hover,
+html.light .hover\:text-white:hover {
+  color: #121314 !important;
+}
+html.light .bg-\[\#2FB463\] {
+  color: #FFFFFF !important;
+}
+html.light .bg-\[\#2FB463\].hover\:bg-\[\#38C971\]:hover {
+  color: #FFFFFF !important;
+}
+html.light .ring-\[\#121314\] {
+  --tw-ring-color: #FFFFFF !important;
+}
+
+/* Light-mode light frosted full-box scrim so photo stays clearly visible with crisp text */
+html.light .card-backdrop-scrim {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.48) 55%,
+    rgba(255, 255, 255, 0.24) 100%
+  ) !important;
+}
+
+/* Force crisp deep dark text over KPI boxes in Light Mode */
+html.light .kpi-text-strong p:first-child {
+  color: #1A222C !important;
+}
+html.light .kpi-text-strong p:nth-child(2) {
+  color: #090D12 !important;
+}
+html.light .kpi-text-strong p:nth-child(3) {
+  color: #26313E !important;
+}
+html.light .kpi-text-strong .\!text-\[\#2FB463\] {
+  color: #127038 !important;
+}
+html.light .kpi-text-strong .\!text-\[\#FF4D50\] {
+  color: #B40F12 !important;
+}
+html.light .kpi-text-strong .\!text-\[\#F3BA59\] {
+  color: #9A5506 !important;
+}
+
+html.light .flow-photo-scrim {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(255, 255, 255, 0.52) 55%,
+    rgba(255, 255, 255, 0.26) 100%
+  ) !important;
+}
+
+/* Crisp floating custom dropdown menu in Light Mode */
+html.light .custom-dropdown-menu {
+  background-color: #FFFFFF !important;
+  border-color: #D5DCE4 !important;
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.04) !important;
+}
+html.light .custom-dropdown-menu button:not([aria-selected="true"]) {
+  color: #1A222C !important;
+}
+html.light .custom-dropdown-menu button:not([aria-selected="true"]):hover {
+  background-color: #F0F3F7 !important;
+  color: #0B0F14 !important;
+}
+
+/* =====================================================================
+   LIVE FACTORY TRACKER — GPU-accelerated conveyor & telemetry motion
+   ===================================================================== */
+@keyframes conveyorMarchX {
+  0% { background-position: 0 0; }
+  100% { background-position: 28px 0; }
+}
+
+@keyframes conveyorMarchY {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 24px; }
+}
+
+@keyframes packetTravelX {
+  0% { left: -6px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 2px); opacity: 0; }
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  75%, 100% { transform: scale(1.68); opacity: 0; }
+}
+
+@keyframes radarPulseRed {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  75%, 100% { transform: scale(1.68); opacity: 0; }
+}
+
+@keyframes slowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes nowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.flow-conveyor-x {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #3B82F6 0px,
+    #3B82F6 8px,
+    rgba(59, 130, 246, 0.2) 8px,
+    rgba(59, 130, 246, 0.2) 14px
+  );
+  background-size: 28px 100%;
+  animation: conveyorMarchX 1.1s linear infinite;
+}
+
+.flow-conveyor-green-x {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2FB463 0px,
+    #4CE088 8px,
+    #2FB463 14px
+  );
+  background-size: 28px 100%;
+  animation: conveyorMarchX 1.8s linear infinite;
+}
+
+.flow-conveyor-y {
+  background-image: repeating-linear-gradient(
+    180deg,
+    #3B82F6 0px,
+    #3B82F6 6px,
+    rgba(59, 130, 246, 0.18) 6px,
+    rgba(59, 130, 246, 0.18) 12px
+  );
+  background-size: 100% 24px;
+  animation: conveyorMarchY 1s linear infinite;
+}
+
+.live-packet-dot {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 7px;
+  width: 7px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  box-shadow: 0 0 10px 2px rgba(59, 130, 246, 0.95);
+  animation: packetTravelX 1.8s ease-in-out infinite;
+}
+
+html.light .live-packet-dot {
+  background: #2563EB;
+  box-shadow: 0 0 8px 2px rgba(37, 99, 235, 0.65);
+}
+
+.live-radar-blue::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid #3B82F6;
+  animation: radarPulse 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.live-radar-red::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid #E0181B;
+  animation: radarPulseRed 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.gear-spin-slow {
+  animation: slowSpin 6s linear infinite;
+}
+
+.now-beacon {
+  animation: nowFloat 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-conveyor-x,
+  .flow-conveyor-green-x,
+  .flow-conveyor-y,
+  .live-packet-dot,
+  .live-radar-blue::after,
+  .live-radar-red::after,
+  .gear-spin-slow,
+  .now-beacon {
+    animation: none !important;
+  }
+}
