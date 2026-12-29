@@ -395,9 +395,18 @@ html.light .ring-\[\#121314\] {
   --tw-ring-color: #FFFFFF !important;
 }
 
+/* Default Dark-mode crisp tint over full sharp card images */
+.card-backdrop-scrim {
+  background: rgba(23, 25, 27, 0.78);
+}
+
+.flow-photo-scrim {
+  background: rgba(23, 25, 27, 0.80);
+}
+
 /* Light-mode clean white translucent tint over full sharp image behind text */
 html.light .card-backdrop-scrim {
-  background: rgba(255, 255, 255, 0.72) !important;
+  background: rgba(255, 255, 255, 0.74) !important;
 }
 
 /* Force crisp deep dark text over KPI boxes in Light Mode */
@@ -426,7 +435,7 @@ html.light .kpi-text-strong .\!text-\[\#F3BA59\] {
 }
 
 html.light .flow-photo-scrim {
-  background: rgba(255, 255, 255, 0.76) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
 }
 
 /* Crisp floating custom dropdown menu in Light Mode */

@@ -69,7 +69,7 @@ export function Topbar({ onOpenMobileMenu }: { onOpenMobileMenu: () => void }) {
   const roleDef = ROLE_DEFINITIONS[user.role];
 
   return (
-    <header className="sticky top-0 z-30 bg-[#121314]/94 backdrop-blur-md border-b border-[#22262C]">
+    <header className="sticky top-0 z-30 bg-[#121314]/95 backdrop-blur-md border-b border-[#22262C]">
       <div className="h-16 sm:h-[72px] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: mobile menu + Title + Welcome back */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">

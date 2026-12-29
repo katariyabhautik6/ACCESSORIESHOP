@@ -61,8 +61,8 @@ export function CardBackdrop({
         className="w-full h-full object-cover object-center opacity-100 scale-[1.01] group-hover:scale-[1.05] transition-transform duration-500 ease-out"
       />
 
-      {/* Clean translucent tint behind text so sharp photo shows across the whole box */}
-      <div className="absolute inset-0 bg-[#17191B]/72 card-backdrop-scrim" />
+      {/* Clean translucent tint behind text (valid bracket opacity so Dark Mode is always crisp!) */}
+      <div className="absolute inset-0 bg-[#17191B]/[0.78] card-backdrop-scrim" />
 
       {/* Subtle crisp top hairline accent */}
       <div className={`absolute top-0 left-0 h-[2px] w-16 opacity-80 ${accentEdge}`} />

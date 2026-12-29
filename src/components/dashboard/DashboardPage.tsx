@@ -391,7 +391,7 @@ export function DashboardPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#17191B]/72 flow-photo-scrim"
+            className="pointer-events-none absolute inset-0 bg-[#17191B]/[0.80] flow-photo-scrim"
           />
 
           <div className="relative z-10">

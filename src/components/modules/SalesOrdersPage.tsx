@@ -477,7 +477,7 @@ export function SalesOrdersPage() {
                       onClick={() => handleProductChange(prod)}
                       className={`group flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-all ${
                         active
-                          ? 'bg-[#2FB463]/14 border-[#2FB463] ring-1 ring-[#2FB463]/30'
+                          ? 'bg-[#2FB463]/15 border-[#2FB463] ring-1 ring-[#2FB463]/30'
                           : 'bg-[#121314] border-[#272C32] hover:border-[#39414B]'
                       }`}
                     >
